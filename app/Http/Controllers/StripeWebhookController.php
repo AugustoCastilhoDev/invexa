@@ -69,7 +69,7 @@ class StripeWebhookController extends CashierWebhook
         $company = $this->companyFromPayload($payload['data']['object']['customer'] ?? null);
         if (! $company) return;
 
-        $company->update(['plan' => 'free']);
+        $company->downgradeToFree();
         Log::info('[Webhook] subscription.deleted → empresa #' . $company->id . ' rebaixada para free.');
     }
 
@@ -85,7 +85,7 @@ class StripeWebhookController extends CashierWebhook
 
         // Se ficou inadimplente, rebaixa imediatamente
         if (in_array($status, ['past_due', 'unpaid', 'canceled'])) {
-            $company->update(['plan' => 'free']);
+            $company->downgradeToFree();
             Log::warning('[Webhook] subscription.updated status=' . $status . ' → empresa #' . $company->id . ' rebaixada.');
             return;
         }

@@ -59,7 +59,12 @@ class SuperAdminController extends Controller
         ]);
 
         $oldPlan = $company->plan;
-        $company->update(['plan' => $validated['plan']]);
+        // Plano pago definido manualmente fica protegido da sincronização com o Stripe.
+        // Voltar para "free" remove a proteção.
+        $company->update([
+            'plan'        => $validated['plan'],
+            'plan_manual' => $validated['plan'] !== 'free',
+        ]);
 
         return back()->with('success', "Plano da empresa \"{$company->name}\" alterado de {$oldPlan} para {$validated['plan']}.");
     }

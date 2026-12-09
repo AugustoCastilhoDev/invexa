@@ -17,6 +17,11 @@ class HomeController extends Controller
         $today = Carbon::today();
         $user  = Auth::user();
 
+        // Super Admin (fora do modo suporte) não tem Home: vai para o painel
+        if ($user && $user->isSuperAdmin()) {
+            return redirect()->route('admin.index');
+        }
+
         $salesToday       = null;
         $revenueToday     = null;
         $billsDueToday    = null;

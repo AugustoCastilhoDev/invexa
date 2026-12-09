@@ -147,6 +147,11 @@ class TwoFactorController extends Controller
         session()->forget('2fa_user_id');
         auth()->login($user);
 
+        // Super Admin não usa a Home das empresas: vai direto para o painel
+        if ($user->isSuperAdmin()) {
+            return redirect()->route('admin.index');
+        }
+
         return redirect()->intended(route('home'));
     }
 }

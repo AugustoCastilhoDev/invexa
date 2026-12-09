@@ -21,7 +21,7 @@ class Company extends Model
 
     protected $fillable = [
         'name', 'slug', 'email', 'phone', 'cnpj', 'address',
-        'plan', 'active', 'trial_ends_at', 'logo',
+        'plan', 'plan_manual', 'active', 'trial_ends_at', 'logo',
         'asaas_api_key', 'asaas_environment', 'asaas_wallet_id',
         'onboarding_completed',
         // Fiscal
@@ -32,6 +32,7 @@ class Company extends Model
 
     protected $casts = [
         'active'               => 'boolean',
+        'plan_manual'          => 'boolean',
         'trial_ends_at'        => 'datetime',
         'onboarding_completed' => 'boolean',
         'proximo_numero_nfe'   => 'integer',
@@ -121,7 +122,7 @@ class Company extends Model
         try {
             $sub = $this->subscription('default');
             if (! $sub || ! $sub->active()) {
-                $this->update(['plan' => 'free']);
+                $this->downgradeToFree();
                 return;
             }
             $priceId = $sub->items()->first()?->stripe_price ?? $sub->stripe_price ?? null;
@@ -130,8 +131,23 @@ class Company extends Model
                 config('cashier.prices.pro_launch') => 'pro',
                 config('cashier.prices.business')   => 'business',
             ];
-            $this->update(['plan' => $map[$priceId] ?? 'free', 'trial_ends_at' => null]);
+            // Assinatura ativa no Stripe passa a mandar no plano
+            $this->update([
+                'plan'          => $map[$priceId] ?? 'free',
+                'plan_manual'   => false,
+                'trial_ends_at' => null,
+            ]);
         } catch (\Exception $e) {}
+    }
+
+    /**
+     * Rebaixa para free, exceto quando o plano foi definido manualmente
+     * pelo Super Admin (cortesia, parceria, pagamento por fora etc.).
+     */
+    public function downgradeToFree(): void
+    {
+        if ($this->plan_manual) return;
+        $this->update(['plan' => 'free']);
     }
 
     // ── Limites por plano ─────────────────────────────────────────────────────

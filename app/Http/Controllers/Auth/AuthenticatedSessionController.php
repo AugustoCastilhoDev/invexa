@@ -29,6 +29,11 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('two-factor.verify');
         }
 
+        // Super Admin não usa a Home das empresas: vai direto para o painel
+        if ($user->isSuperAdmin()) {
+            return redirect()->route('admin.index');
+        }
+
         return redirect()->intended(route('home'));
     }
 
