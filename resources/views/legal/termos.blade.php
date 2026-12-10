@@ -172,7 +172,7 @@
                 <div class="legal-section">
                     <h2><i class="bi bi-building"></i>1. Identificação do Prestador</h2>
                     <div class="info-card">
-                        <div><strong>Castilho Tech Soluções Digitais LTDA</strong> (Castilho Soluções Digitais)</div>
+                        <div><strong>Castilho Tech Soluções Digitais LTDA</strong> (Castilho Tech)</div>
                         <div class="mt-1" style="color:rgba(226,232,240,.6)">CNPJ: 68.552.491/0001-17</div>
                         <div style="color:rgba(226,232,240,.6)">Rua Bernardino José Fidelis, 142 — Três Cruzes, Leopoldina/MG — CEP 36.700-488</div>
                         <div class="mt-1">E-mail: <a href="mailto:contato@invexa-app.com.br">contato@invexa-app.com.br</a></div>
@@ -308,9 +308,8 @@
             </div>
             <div class="col-md-4 text-md-end">
                 <div>© {{ date('Y') }} Invexa · Desenvolvido por</div>
-                <a href="https://www.instagram.com/castilho_digital/" target="_blank">
-                    <i class="bi bi-instagram me-1"></i>Castilho Soluções Digitais
-                </a>
+                <a href="https://castilhotech.dev.br/" target="_blank" rel="noopener"><i class="bi bi-globe2 me-1"></i>Castilho Tech</a>
+                <a href="https://www.instagram.com/castilho_tech/" target="_blank" rel="noopener" class="ms-2" title="Instagram @castilho_tech" aria-label="Instagram @castilho_tech"><i class="bi bi-instagram"></i></a>
             </div>
         </div>
     </div>

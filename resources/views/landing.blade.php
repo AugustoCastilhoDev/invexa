@@ -901,9 +901,8 @@
             </div>
             <div class="col-md-4 text-md-end">
                 <div>© {{ date('Y') }} Invexa · Desenvolvido por</div>
-                <a href="https://www.instagram.com/castilho_digital/" target="_blank" rel="noopener">
-                    <i class="bi bi-instagram me-1"></i>Castilho Soluções Digitais
-                </a>
+                <a href="https://castilhotech.dev.br/" target="_blank" rel="noopener"><i class="bi bi-globe2 me-1"></i>Castilho Tech</a>
+                <a href="https://www.instagram.com/castilho_tech/" target="_blank" rel="noopener" class="ms-2" title="Instagram @castilho_tech" aria-label="Instagram @castilho_tech"><i class="bi bi-instagram"></i></a>
             </div>
         </div>
     </div>

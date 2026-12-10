@@ -342,4 +342,4 @@ Este projeto está licenciado sob a [MIT License](LICENSE).
 
 ## Autor
 
-**Augusto Castilho** — [GitHub @AugustoCastilhoDev](https://github.com/AugustoCastilhoDev) · [Instagram @castilho_digital](https://www.instagram.com/castilho_digital/)
+**Augusto Castilho** — [GitHub @AugustoCastilhoDev](https://github.com/AugustoCastilhoDev) · [Instagram @castilho_tech](https://www.instagram.com/castilho_tech/) · [castilhotech.dev.br](https://castilhotech.dev.br/)

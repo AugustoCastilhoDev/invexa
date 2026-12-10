@@ -100,7 +100,7 @@
     <p class="pay">Pagamento por <strong>Pix</strong> ou <strong>boleto</strong> · sem cartão de crédito</p>
   </div>
   <div class="footer">
-    <p>Desenvolvido por <a href="https://www.instagram.com/castilho_digital/">Castilho Soluções Digitais</a> &nbsp;·&nbsp; {{ date('Y') }}</p>
+    <p>Desenvolvido por <a href="https://castilhotech.dev.br/">Castilho Tech</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/castilho_tech/">@castilho_tech</a> &nbsp;·&nbsp; {{ date('Y') }}</p>
   </div>
 </div>
 </body>

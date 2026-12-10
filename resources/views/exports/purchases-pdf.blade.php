@@ -247,7 +247,7 @@
 @endif
 
 <div class="footer">
-    INVEXA — Sistema profissional para gestão de estoque e vendas — Castilho Soluções Digitais
+    INVEXA — Sistema profissional para gestão de estoque e vendas — Castilho Tech · castilhotech.dev.br
 </div>
 
 </body>

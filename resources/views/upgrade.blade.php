@@ -226,7 +226,7 @@
     </div>
 
     <div class="text-center" style="color:rgba(226,232,240,.35);font-size:.82rem;">
-        Dúvidas? <a href="mailto:suporte@castilhosolucoesdigitais.com" style="color:#38BDF8;">suporte@castilhosolucoesdigitais.com</a>
+        Dúvidas? <a href="mailto:contato@invexa-app.com.br" style="color:#38BDF8;">contato@invexa-app.com.br</a>
         <span class="mx-2">·</span>
         <a href="{{ route('dashboard') }}" style="color:rgba(226,232,240,.35);">Voltar ao sistema</a>
         <span class="mx-2">·</span>

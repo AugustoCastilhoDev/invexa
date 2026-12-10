@@ -190,7 +190,8 @@
 
     <p class="text-center text-soft small mt-4 mb-0">
         &copy; {{ date('Y') }} Invexa &middot;
-        <a href="https://www.instagram.com/castilho_digital/" target="_blank">Castilho Soluções Digitais</a>
+        <a href="https://castilhotech.dev.br/" target="_blank" rel="noopener">Castilho Tech</a> &middot;
+        <a href="https://www.instagram.com/castilho_tech/" target="_blank" rel="noopener">@castilho_tech</a>
     </p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

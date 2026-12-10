@@ -834,8 +834,11 @@
                 <div style="height:1px; background:rgba(14,165,233,.07); margin-bottom:.75rem;"></div>
                 <div class="text-center">
                     Desenvolvido por
-                    <a href="https://www.instagram.com/castilho_digital/" target="_blank" rel="noopener noreferrer" class="footer-dev-link ms-1">
-                        <i class="bi bi-instagram"></i>Castilho Soluções Digitais
+                    <a href="https://castilhotech.dev.br/" target="_blank" rel="noopener noreferrer" class="footer-dev-link ms-1">
+                        <i class="bi bi-globe2"></i>Castilho Tech
+                    </a>
+                    <a href="https://www.instagram.com/castilho_tech/" target="_blank" rel="noopener noreferrer" class="footer-dev-link ms-2" title="Instagram @castilho_tech" aria-label="Instagram @castilho_tech">
+                        <i class="bi bi-instagram"></i>
                     </a>
                 </div>
             </div>
