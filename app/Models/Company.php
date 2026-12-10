@@ -17,10 +17,13 @@ class Company extends Model
         return $this->hasMany(BillingInvoice::class)->orderByDesc('id');
     }
 
+    /** Duração do teste grátis (anunciada na landing page). */
+    public const TRIAL_DAYS = 14;
+
     protected $fillable = [
         'name', 'slug', 'email', 'phone', 'cnpj', 'address',
         'plan', 'plan_manual', 'plan_expires_at', 'billing_plan', 'billing_period', 'auto_renew',
-        'active', 'trial_ends_at', 'logo',
+        'active', 'trial_ends_at', 'trial_expired_notified_at', 'logo',
         'asaas_api_key', 'asaas_environment', 'asaas_wallet_id',
         'onboarding_completed',
         // Fiscal
@@ -35,6 +38,7 @@ class Company extends Model
         'plan_expires_at'      => 'datetime',
         'auto_renew'           => 'boolean',
         'trial_ends_at'        => 'datetime',
+        'trial_expired_notified_at' => 'datetime',
         'onboarding_completed' => 'boolean',
         'proximo_numero_nfe'   => 'integer',
         'focusnfe_token'       => 'encrypted',

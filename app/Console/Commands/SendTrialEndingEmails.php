@@ -22,6 +22,8 @@ class SendTrialEndingEmails extends Command
             $users = User::whereHas('company', fn ($q) =>
                 $q->whereDate('trial_ends_at', $target)
                   ->whereNull('billing_plan') // sem assinatura paga
+                  ->where('plan', 'free')
+                  ->where('plan_manual', false)
             )->where('role', 'admin')->get();
 
             foreach ($users as $user) {

@@ -47,17 +47,17 @@
 
     <div class="plan-card">
       <h3>Plano Pro</h3>
-      <p>Até 500 produtos, 1.000 clientes, 10 usuários e relatórios completos.</p>
-      <div class="price">R$ 49,90<span style="font-size:13px;color:#64748b;font-weight:400;">/mês</span></div>
+      <p>Até 500 produtos, 1.000 clientes, 10 usuários e relatórios completos. Pague por Pix ou boleto.</p>
+      <div class="price">R$ {{ number_format(config('plans.pro_launch.monthly') / 100, 2, ',', '.') }}<span style="font-size:13px;color:#64748b;font-weight:400;">/mês</span></div>
     </div>
     <div class="plan-card">
       <h3>Plano Business</h3>
       <p>Produtos, clientes e usuários ilimitados. Suporte prioritário.</p>
-      <div class="price">R$ 97,00<span style="font-size:13px;color:#64748b;font-weight:400;">/mês</span></div>
+      <div class="price">R$ {{ number_format(config('plans.business.monthly') / 100, 2, ',', '.') }}<span style="font-size:13px;color:#64748b;font-weight:400;">/mês</span></div>
     </div>
 
     <div style="text-align:center;margin-top:24px;">
-      <a href="{{ config('app.url') }}/upgrade" class="btn">Ver planos e fazer upgrade →</a>
+      <a href="{{ route('upgrade') }}" class="btn">Ver planos e fazer upgrade →</a>
     </div>
   </div>
   <div class="footer">
