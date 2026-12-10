@@ -15,3 +15,4 @@ Schedule::command('invexa:billing-renewals')->dailyAt('07:00');
 Schedule::command('invexa:check-alerts')->dailyAt('08:00');
 Schedule::command('invexa:daily-alerts')->dailyAt('08:05');
 Schedule::command('invexa:trial-ending-emails')->dailyAt('09:00');
+Schedule::command('invexa:billing-reminders')->dailyAt('09:30');

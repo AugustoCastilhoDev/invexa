@@ -32,8 +32,22 @@ class BillingExpire extends Command
             ->get();
 
         foreach ($expired as $company) {
+            $planKey   = $company->billing_plan;
+            $expiresAt = $company->plan_expires_at->copy();
+            $cancelled = ! $company->auto_renew;
+
             $company->downgradeToFree();
+            if ($company->fresh()->plan !== 'free') {
+                continue; // plano manual: não rebaixa
+            }
+
             $this->line("Empresa #{$company->id}: plano vencido, rebaixada para free.");
+
+            try {
+                BillingReminders::notify($company->fresh(), 'suspended', $planKey, $expiresAt, $cancelled);
+            } catch (Throwable $e) {
+                $this->warn("Empresa #{$company->id}: aviso de suspensão não enviado: " . $e->getMessage());
+            }
         }
 
         $this->info($expired->count() . ' plano(s) vencido(s).');

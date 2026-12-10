@@ -4,9 +4,9 @@ namespace App\Console\Commands;
 
 use App\Mail\TrialExpiredMail;
 use App\Models\Company;
+use App\Models\CompanyNotification;
 use App\Models\User;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 
 /**
@@ -33,8 +33,7 @@ class TrialWinback extends Command
         $count = 0;
 
         foreach ($companies as $company) {
-            $key = "trial_winback_sent_{$company->id}";
-            if (Cache::has($key)) {
+            if (CompanyNotification::wasSent($company->id, 'trial_winback')) {
                 $this->line("— {$company->name}: já recebeu, pulando");
                 continue;
             }
@@ -52,7 +51,7 @@ class TrialWinback extends Command
                 $count++;
             }
 
-            if ($send) Cache::forever($key, now()->toDateTimeString());
+            if ($send) CompanyNotification::claim($company->id, 'trial_winback');
         }
 
         $this->info($send ? "{$count} e-mail(s) enfileirado(s)." : "{$count} destinatário(s). Use --send para enviar.");
