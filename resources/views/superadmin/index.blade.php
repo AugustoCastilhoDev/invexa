@@ -225,7 +225,7 @@
                                 <option value="business" {{ $company->plan === 'business' ? 'selected' : '' }}>Business</option>
                             </select>
                             @if($company->plan_manual)
-                                <span title="Plano definido manualmente — não é alterado pela sincronização com o Stripe"
+                                <span title="Plano definido manualmente — não é alterado pela cobrança automática"
                                       style="font-size:.65rem; color:rgba(148,163,184,.7); border:1px solid rgba(148,163,184,.3); border-radius:.3rem; padding:0 .3rem;">manual</span>
                             @endif
                         </form>

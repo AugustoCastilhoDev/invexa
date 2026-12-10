@@ -10,9 +10,9 @@ class CheckCompanyAccess
 {
     protected array $except = [
         'upgrade', 'logout', 'pricing',
-        'subscription.index', 'subscription.checkout',
-        'subscription.success', 'subscription.billing-portal',
-        'subscription.cancel', 'subscription.invoice', 'cashier.webhook',
+        'subscription.index', 'subscription.confirm', 'subscription.checkout',
+        'subscription.invoice', 'subscription.invoice.status',
+        'subscription.cancel', 'subscription.reactivate',
     ];
 
     public function handle(Request $request, Closure $next): Response
@@ -36,12 +36,6 @@ class CheckCompanyAccess
 
         if (! $company || ! $company->active) return redirect()->route('upgrade');
         if ($request->routeIs($this->except)) return $next($request);
-
-        try {
-            $hasSubscription = $company->hasActiveSubscription();
-        } catch (\Throwable $e) {
-            $hasSubscription = false;
-        }
 
         if ($company->isAccessible()) return $next($request);
 

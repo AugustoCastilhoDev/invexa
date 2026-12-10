@@ -2,29 +2,34 @@
 
 /*
 |--------------------------------------------------------------------------
-| Invexa — Mapeamento de Planos x Price IDs do Stripe
+| Invexa — Planos pagos e valores (em centavos)
 |--------------------------------------------------------------------------
-| Estrutura: plans.<plano>.<periodo> => price_id
-|
-| Para atualizar um price ID, substitua o valor correspondente e
-| execute: php artisan config:clear
+| Estrutura: plans.<chave>.<periodo> => valor em centavos.
+| 'plan' é o plano gravado na empresa (pro_launch é o Pro com preço de
+| lançamento). Após alterar, execute: php artisan config:clear
 */
 
 return [
 
     'pro_launch' => [
-        'monthly' => env('STRIPE_PRICE_PRO_LAUNCH_MONTHLY', 'price_1TZZQE3wN3kkGmhWN7WeiL0v'),
-        'annual'  => env('STRIPE_PRICE_PRO_LAUNCH_ANNUAL',  'price_1TZj903wN3kkGmhW0kosrKyR'),
+        'plan'    => 'pro',
+        'label'   => 'Pro',
+        'monthly' => 3990,
+        'annual'  => 38304,
     ],
 
     'pro' => [
-        'monthly' => env('STRIPE_PRICE_PRO_MONTHLY', 'price_1TZZOb3wN3kkGmhWDE9PHRDp'),
-        'annual'  => env('STRIPE_PRICE_PRO_ANNUAL',  ''),
+        'plan'    => 'pro',
+        'label'   => 'Pro',
+        'monthly' => 5990,
+        'annual'  => null,
     ],
 
     'business' => [
-        'monthly' => env('STRIPE_PRICE_BUSINESS_MONTHLY', 'price_1TZZOV3wN3kkGmhWsUKZHtae'),
-        'annual'  => env('STRIPE_PRICE_BUSINESS_ANNUAL',  'price_1TZjCO3wN3kkGmhWrN2aaZ4G'),
+        'plan'    => 'business',
+        'label'   => 'Business',
+        'monthly' => 11990,
+        'annual'  => 115104,
     ],
 
 ];

@@ -140,12 +140,11 @@
                 </div>
                 <div class="mt-auto">
                     @if(in_array($currentPlan, ['pro','pro_launch']) && $hasActiveSubscription)
-                        <a href="{{ route('subscription.billing-portal') }}" class="btn w-100 fw-semibold" style="background:rgba(14,165,233,.15);color:#38BDF8;border:1px solid rgba(14,165,233,.3);">
+                        <a href="{{ route('subscription.index') }}" class="btn w-100 fw-semibold" style="background:rgba(14,165,233,.15);color:#38BDF8;border:1px solid rgba(14,165,233,.3);">
                             <i class="bi bi-gear me-1"></i>Gerenciar assinatura
                         </a>
                     @else
-                        <form action="{{ route('subscription.checkout') }}" method="POST">
-                            @csrf
+                        <form action="{{ route('subscription.confirm') }}" method="GET">
                             <input type="hidden" name="plan" value="pro_launch">
                             <input type="hidden" name="billing" id="pro-billing" value="monthly">
                             <button type="submit" id="pro-btn" class="btn w-100 fw-semibold" style="background:#0EA5E9;color:#fff;">
@@ -188,12 +187,11 @@
                 </div>
                 <div class="mt-auto">
                     @if($currentPlan === 'business' && $hasActiveSubscription)
-                        <a href="{{ route('subscription.billing-portal') }}" class="btn btn-outline-light w-100 fw-semibold">
+                        <a href="{{ route('subscription.index') }}" class="btn btn-outline-light w-100 fw-semibold">
                             <i class="bi bi-gear me-1"></i>Gerenciar assinatura
                         </a>
                     @else
-                        <form action="{{ route('subscription.checkout') }}" method="POST">
-                            @csrf
+                        <form action="{{ route('subscription.confirm') }}" method="GET">
                             <input type="hidden" name="plan" value="business">
                             <input type="hidden" name="billing" id="biz-billing" value="monthly">
                             <button type="submit" id="biz-btn" class="btn btn-outline-light w-100 fw-semibold">
@@ -222,7 +220,7 @@
         <div class="row g-3 justify-content-center text-center">
             <div class="col-6 col-md-3"><div class="guarantee-item justify-content-center"><i class="bi bi-shield-check"></i><span>14 dias de garantia</span></div></div>
             <div class="col-6 col-md-3"><div class="guarantee-item justify-content-center"><i class="bi bi-x-circle"></i><span>Sem contrato</span></div></div>
-            <div class="col-6 col-md-3"><div class="guarantee-item justify-content-center"><i class="bi bi-lock"></i><span>Pagamento seguro</span></div></div>
+            <div class="col-6 col-md-3"><div class="guarantee-item justify-content-center"><i class="bi bi-qr-code"></i><span>Pix ou boleto</span></div></div>
             <div class="col-6 col-md-3"><div class="guarantee-item justify-content-center"><i class="bi bi-arrow-counterclockwise"></i><span>Cancele quando quiser</span></div></div>
         </div>
     </div>

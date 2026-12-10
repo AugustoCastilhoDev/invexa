@@ -84,7 +84,7 @@ class RegisteredUserController extends Controller
 
         // 4. Se plano pago foi selecionado, redireciona direto para checkout
         if ($isPaid) {
-            return redirect()->route('subscription.checkout.redirect', [
+            return redirect()->route('subscription.confirm', [
                 'plan'    => $plan,
                 'billing' => $billing,
             ]);

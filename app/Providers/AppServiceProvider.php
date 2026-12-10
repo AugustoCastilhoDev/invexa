@@ -36,7 +36,7 @@ class AppServiceProvider extends ServiceProvider
         // Paginação: usa tema Bootstrap 5
         Paginator::useBootstrapFive();
 
-        // Garante que o Cashier use 'App\\Models\\Company' como billable_type
+        // Alias de morph para Company (registros antigos usam 'company')
         Relation::morphMap([
             'company' => Company::class,
         ]);

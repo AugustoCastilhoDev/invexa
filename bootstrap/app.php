@@ -15,7 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->validateCsrfTokens(except: [
             '/webhook/asaas/*',
-            '/stripe/webhook',
+            '/cora/webhook/*',
         ]);
         $middleware->web(append: [
             \App\Http\Middleware\ImpersonateBannerMiddleware::class,

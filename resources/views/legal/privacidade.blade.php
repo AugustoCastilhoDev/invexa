@@ -200,7 +200,7 @@
                     <h3>3.3 Dados operacionais e financeiros</h3>
                     <p>Informações de vendas, produtos, clientes, fornecedores, estoque e movimentações financeiras cadastradas pelo próprio usuário.</p>
                     <h3>3.4 Dados de pagamento</h3>
-                    <p>Os dados de cartão de crédito <strong style="color:#f1f5f9">não são armazenados pelo INVEXA</strong>. O processamento é realizado diretamente pelo Stripe, Inc. (PCI DSS). O INVEXA recebe apenas confirmações (ex.: últimos 4 dígitos, bandeira).</p>
+                    <p>Os pagamentos das assinaturas são feitos por Pix ou boleto emitidos pela Cora Sociedade de Crédito Direto S.A. Para registrar a cobrança, o INVEXA compartilha com a Cora o nome, o CPF/CNPJ e o e-mail do pagador; o INVEXA recebe apenas a confirmação do pagamento. <strong style="color:#f1f5f9">Nenhum dado bancário ou de cartão é armazenado pelo INVEXA</strong>.</p>
                     <h3>3.5 Dados de acesso e uso</h3>
                     <p>Endereço IP, tipo de dispositivo, navegador, páginas acessadas, horários e logs de autenticação.</p>
                 </div>
@@ -239,7 +239,7 @@
                                 <tr><th>Parceiro</th><th>Finalidade</th><th>País</th></tr>
                             </thead>
                             <tbody>
-                                <tr><td>Stripe, Inc.</td><td>Processamento de pagamentos</td><td>EUA</td></tr>
+                                <tr><td>Cora SCD S.A.</td><td>Emissão de cobranças (Pix e boleto)</td><td>Brasil</td></tr>
                                 <tr><td>Resend</td><td>Envio de e-mails transacionais</td><td>EUA</td></tr>
                                 <tr><td>Hostinger</td><td>Hospedagem da aplicação</td><td>LT / BR</td></tr>
                             </tbody>

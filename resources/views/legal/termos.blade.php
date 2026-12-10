@@ -203,7 +203,7 @@
                     <h2><i class="bi bi-credit-card"></i>4. Planos e Pagamentos</h2>
                     <p><strong style="color:#f1f5f9">4.1 Planos:</strong> Diferentes planos com funcionalidades distintas estão disponíveis em <a href="{{ route('upgrade') }}" style="color:var(--electric)">invexa-app.com.br/upgrade</a>.</p>
                     <p><strong style="color:#f1f5f9">4.2 Trial:</strong> Novos usuários podem ter acesso a período de avaliação gratuito conforme condições vigentes no momento do cadastro.</p>
-                    <p><strong style="color:#f1f5f9">4.3 Cobrança:</strong> Planos cobrados de forma recorrente (mensal ou anual). Processamento via Stripe, Inc. (PCI DSS). Preços em Reais (BRL), sujeitos a alteração com aviso prévio de 30 dias.</p>
+                    <p><strong style="color:#f1f5f9">4.3 Cobrança:</strong> Planos cobrados por período (mensal ou anual), com pagamento via Pix ou boleto emitidos pela Cora Sociedade de Crédito Direto S.A. A cobrança de renovação é enviada antes de cada vencimento; sem pagamento, a conta retorna ao plano gratuito após o prazo de tolerância. Preços em Reais (BRL), sujeitos a alteração com aviso prévio de 30 dias.</p>
                     <p><strong style="color:#f1f5f9">4.4 Cancelamento:</strong> Pode ser feito a qualquer momento nas configurações. Vigente ao término do período pago — sem reembolso proporcional. Dados disponíveis para exportação por 30 dias após o cancelamento.</p>
                     <p><strong style="color:#f1f5f9">4.5 Inadimplência:</strong> Em caso de falha no pagamento, até 3 tentativas automáticas. Persistindo, o acesso será suspenso até regularização.</p>
                 </div>

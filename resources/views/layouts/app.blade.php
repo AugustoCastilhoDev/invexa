@@ -604,7 +604,7 @@
                         </li>
                         @if(Auth::check() && Auth::user()->isAdmin())
                         <li>
-                            <a class="dropdown-item {{ request()->routeIs('upgrade') ? 'active' : '' }}" href="{{ route('upgrade') }}">
+                            <a class="dropdown-item {{ request()->routeIs('upgrade', 'subscription.*') ? 'active' : '' }}" href="{{ Auth::user()->company?->plan === 'free' ? route('upgrade') : route('subscription.index') }}">
                                 <i class="bi bi-rocket-takeoff me-2"></i>Meu Plano
                                 @if(Auth::user()->company?->plan === 'free')
                                     <span class="badge ms-1" style="background:rgba(14,165,233,.15); color:#38BDF8; font-size:.6rem;">Upgrade</span>
@@ -712,6 +712,19 @@
                         <a href="{{ route('upgrade') }}" class="btn btn-sm {{ $isUrgentApp ? 'btn-danger' : 'btn-warning' }} fw-semibold py-0 px-3" style="font-size:.78rem; height:1.75rem; line-height:1.75rem;">
                             <i class="bi bi-rocket-takeoff me-1"></i>Ver planos
                         </a>
+                    </div>
+                </div>
+            @endif
+
+            {{-- BANNER PAGAMENTO PENDENTE: plano vencido, ainda nos dias de tolerância --}}
+            @if(Auth::check() && Auth::user()->isAdmin() && ($authCompany?->isPaymentOverdue() ?? false))
+                <div class="free-plan-banner">
+                    <div class="page-container d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <span style="color:#fde047;">
+                            <i class="bi bi-exclamation-triangle me-1"></i>
+                            Seu plano venceu em {{ $authCompany->plan_expires_at->format('d/m/Y') }}. Pague a fatura para não voltar ao plano gratuito.
+                        </span>
+                        <a href="{{ route('subscription.index') }}" class="btn btn-sm btn-warning fw-semibold py-0 px-3" style="font-size:.78rem;">Pagar agora</a>
                     </div>
                 </div>
             @endif

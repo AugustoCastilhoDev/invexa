@@ -22,7 +22,7 @@ class SubscriptionTrialEnding extends Notification
             ->greeting('Olá, ' . $notifiable->name . '!')
             ->line('O período de teste da empresa **' . $this->company->name . '** se encerra em **3 dias**.')
             ->line('Assine agora para continuar usando todos os recursos sem interrupção.')
-            ->action('Ver planos', route('pricing'))
+            ->action('Ver planos', route('upgrade'))
             ->line('Após o término do trial, a conta passará automaticamente para o plano gratuito com recursos limitados.');
     }
 
@@ -31,7 +31,7 @@ class SubscriptionTrialEnding extends Notification
         return [
             'type'    => 'trial_ending',
             'message' => 'Seu trial termina em 3 dias. Assine agora para não perder o acesso.',
-            'url'     => route('pricing'),
+            'url'     => route('upgrade'),
         ];
     }
 }

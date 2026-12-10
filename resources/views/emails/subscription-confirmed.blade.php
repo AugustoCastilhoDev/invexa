@@ -31,8 +31,8 @@
             <p>Todos os recursos do seu plano já estão disponíveis. Acesse o painel agora e aproveite ao máximo o Invexa!</p>
             <a href="{{ config('app.url') }}/dashboard" class="btn">Acessar o painel →</a>
             <p style="margin-top: 32px; font-size: 13px; color: #6b7280;">
-                Você pode gerenciar sua assinatura, visualizar faturas e cancelar a qualquer momento em
-                <a href="{{ config('app.url') }}/settings/subscription" style="color: #4f46e5;">Configurações → Assinatura</a>.
+                Você pode acompanhar a validade do plano, ver suas faturas e cancelar a renovação a qualquer momento em
+                <a href="{{ route('subscription.index') }}" style="color: #4f46e5;">Minha assinatura</a>.
             </p>
         </div>
         <div class="footer">

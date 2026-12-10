@@ -60,9 +60,9 @@
                         <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color:#38BDF8;"></i>Suporte por e-mail</li>
                     </ul>
                     @auth
-                    <form action="{{ route('subscription.checkout') }}" method="POST">
-                        @csrf
+                    <form action="{{ route('subscription.confirm') }}" method="GET">
                         <input type="hidden" name="plan" value="pro_launch">
+                        <input type="hidden" name="billing" value="monthly">
                         <button type="submit" class="btn w-100 fw-semibold" style="background:#0EA5E9; color:#fff;">Assinar Pro — R$ 39,90/mês</button>
                     </form>
                     @else
@@ -91,9 +91,9 @@
                         <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Suporte prioritário</li>
                     </ul>
                     @auth
-                    <form action="{{ route('subscription.checkout') }}" method="POST">
-                        @csrf
+                    <form action="{{ route('subscription.confirm') }}" method="GET">
                         <input type="hidden" name="plan" value="business">
+                        <input type="hidden" name="billing" value="monthly">
                         <button type="submit" class="btn btn-outline-light w-100 fw-semibold">Assinar Business — R$ 119,90/mês</button>
                     </form>
                     @else

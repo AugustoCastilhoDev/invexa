@@ -23,7 +23,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SaleReturnController;
 use App\Http\Controllers\StockMovementController;
-use App\Http\Controllers\StripeWebhookController;
+use App\Http\Controllers\CoraWebhookController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SuperAdmin\SuperAdminController;
@@ -82,10 +82,13 @@ Route::middleware('auth')->group(function () {
     // As ações que mexem em cobrança de verdade continuam só para admin.
     Route::get('/upgrade', [UpgradeController::class, 'index'])->name('upgrade');
     Route::middleware('role:admin,superadmin')->group(function () {
+        Route::get('/upgrade/assinatura', [SubscriptionController::class, 'index'])->name('subscription.index');
+        Route::get('/upgrade/assinar', [SubscriptionController::class, 'confirm'])->name('subscription.confirm');
         Route::post('/upgrade/checkout', [SubscriptionController::class, 'checkout'])->name('subscription.checkout');
-        Route::get('/upgrade/success', [SubscriptionController::class, 'success'])->name('subscription.success');
+        Route::get('/upgrade/fatura/{invoice}', [SubscriptionController::class, 'invoice'])->name('subscription.invoice');
+        Route::get('/upgrade/fatura/{invoice}/status', [SubscriptionController::class, 'invoiceStatus'])->name('subscription.invoice.status');
         Route::post('/upgrade/cancel', [SubscriptionController::class, 'cancel'])->name('subscription.cancel');
-        Route::get('/upgrade/checkout-redirect', [SubscriptionController::class, 'checkoutRedirect'])->name('subscription.checkout.redirect');
+        Route::post('/upgrade/reactivate', [SubscriptionController::class, 'reactivate'])->name('subscription.reactivate');
     });
 
     Route::middleware(['two-factor', 'trial'])->group(function () {
@@ -272,5 +275,5 @@ Route::middleware('auth')->group(function () {
 
 }); // end middleware('auth')
 
-// Stripe Webhook (sem auth)
-Route::post('/stripe/webhook', [StripeWebhookController::class, 'handleWebhook'])->name('stripe.webhook');
+// Webhook da Cora — pagamento das assinaturas (sem auth; protegido por token na URL)
+Route::post('/cora/webhook/{token}', CoraWebhookController::class)->name('cora.webhook');

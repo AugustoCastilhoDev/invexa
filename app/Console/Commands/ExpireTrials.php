@@ -14,14 +14,7 @@ class ExpireTrials extends Command
     {
         $expired = Company::where('trial_ends_at', '<', now())
             ->where('plan', 'free')
-            ->whereNull('stripe_id')
-            ->orWhere(function ($q) {
-                $q->where('trial_ends_at', '<', now())
-                  ->whereNotNull('stripe_id')
-                  ->where('plan', 'free');
-            })
-            ->get()
-            ->filter(fn ($c) => ! $c->hasActiveSubscription());
+            ->get();
 
         $count = 0;
         foreach ($expired as $company) {
